@@ -1,4 +1,4 @@
-# 🚆 Aseman saapuvat junat (Train Arrival Tracker)
+# Aseman saapuvat junat (Train Arrival Tracker)
 
 Reaaliaikainen Python-sovellus, joka seuraa valitun rautatieaseman (oletuksena Kuopio, `KUO`) saapuvia matkustajajunia hyödyntäen Fintrafficin avointa **Digitraffic-rajapintaa**.
 
@@ -6,7 +6,7 @@ Sovellus on suunniteltu **KISS (Keep It Simple, Stupid)** -periaatteella: se rat
 
 ---
 
-## 🎯 Keskeiset ominaisuudet
+## Keskeiset ominaisuudet
 
 * **Seuraavaksi saapuvat junat:** Näyttää kolme seuraavaksi asemalle saapuvaa junaa visuaalisina mittarikortteina, joista näkee suoraan arvioidun saapumisajan ja mahdollisen myöhästymisen minuutteina.
 * **Koko päivän tilannekuva:** Listaa kaikki kuluvan vuorokauden matkustajajunat (sekä jo saapuneet että tulossa olevat) ja esittää yhteenvedon päivän täsmällisyydestä.
@@ -15,7 +15,7 @@ Sovellus on suunniteltu **KISS (Keep It Simple, Stupid)** -periaatteella: se rat
 
 ---
 
-## 🛠️ Teknologiat ja arkkitehtuuri
+## Teknologiat ja arkkitehtuuri
 
 Projekti on rakennettu moderneilla Python-työkaluilla painottaen **vastuiden eriyttämistä (Separation of Concerns)** ja testattavuutta:
 
@@ -42,7 +42,7 @@ Projekti on rakennettu moderneilla Python-työkaluilla painottaen **vastuiden er
 
 ---
 
-## 🚀 Asennus ja käynnistys paikallisesti
+## Asennus ja käynnistys paikallisesti
 
 Sovellus ei vaadi erillisiä API-avaimia tai tietokantapalvelimia.
 
@@ -70,7 +70,7 @@ Sovellus ei vaadi erillisiä API-avaimia tai tietokantapalvelimia.
 
 ---
 
-## 🧪 Testaus ja koodin laatu
+## Testaus ja koodin laatu
 
 Projektin liiketoimintalogiikka (`parser.py` ja `models.py`) on eriytetty käyttöliittymästä ja testattu tallennetulla esimerkkidatalla (`tests/fixtures/`), jotta testit ovat nopeita eivätkä riipu verkkoyhteydestä.
 
@@ -84,6 +84,6 @@ ruff check .
 
 ---
 
-## 📄 Datan lähde ja lisenssi
+## Datan lähde ja lisenssi
 
 Liikennetiedot haetaan [Fintrafficin Digitraffic-palvelusta](https://digitraffic.fi) (CC 4.0 BY -lisenssi).
