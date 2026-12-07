@@ -29,16 +29,18 @@ def load_station_data(station_code: str) -> list[TrainArrival]:
 
 
 def format_status(train: TrainArrival) -> str:
-    """Luo selkeän tilatekstin junalle."""
+    """Luo selkeän ja johdonmukaisen tilatekstin junalle."""
     if train.cancelled:
         return "❌ Peruttu"
+
     if train.has_arrived:
         if train.is_late:
-            return f"✅ Saapunut (+{train.delay_minutes} min)"
-        return "✅ Saapunut (Ajoissa)"
+            return f"⚠️ Saapunut (+{train.delay_minutes} min)"
+        return "✅ Saapunut (ajoissa)"
+
     if train.is_late:
-        return f"⚠️ Myöhässä +{train.delay_minutes} min"
-    return "🟢 Ajoissa"
+        return f"⚠️ Myöhässä (+{train.delay_minutes} min)"
+    return "🟢 Tulossa (ajoissa)"
 
 
 def build_dataframe(trains: list[TrainArrival]) -> pd.DataFrame:
@@ -49,7 +51,7 @@ def build_dataframe(trains: list[TrainArrival]) -> pd.DataFrame:
             {
                 "Juna": t.train_number,
                 "Reitti": f"{t.origin} ➔ {t.destination}",
-                "Aikataulu": t.scheduled_time.strftime("%H:%M"),
+                "Aikataulun mukainen": t.scheduled_time.strftime("%H:%M"),
                 "Arvio / Toteutunut": t.estimated_time.strftime("%H:%M"),
                 "Tila": format_status(t),
             }
