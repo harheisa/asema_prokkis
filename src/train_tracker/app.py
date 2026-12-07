@@ -110,12 +110,16 @@ def main() -> None:
                 )
                 delta_color = "inverse" if train.is_late else "normal"
 
+                train_label = (
+                    f"{train.train_number} ({train.origin} ➔ {train.destination})"
+                )
                 st.metric(
-                    label=f"{train.train_number} ({train.origin} ➔ {train.destination})",
+                    label=train_label,
                     value=time_display,
                     delta=delta_text,
                     delta_color=delta_color,
                 )
+
 
     st.divider()
 

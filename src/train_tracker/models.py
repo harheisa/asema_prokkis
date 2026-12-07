@@ -1,17 +1,19 @@
 from datetime import datetime
+
 from pydantic import BaseModel, computed_field
 
 
 class TrainArrival(BaseModel):
     """Malli yhdelle asemalle saapuvalle junalle."""
 
-    train_number: str          # Esim. "IC 65" tai "S 70"
-    origin: str                # Lähtöaseman lyhenne, esim. "HKI"
-    destination: str           # Määränpään lyhenne, esim. "KUO"
-    scheduled_time: datetime   # Aikataulun mukainen saapumisaika (Suomen ajassa)
-    estimated_time: datetime   # Arvioitu tai toteutunut saapumisaika (Suomen ajassa)
-    actual_time: datetime | None = None  # Toteutunut saapumisaika (None, jos ei vielä perillä)
-    cancelled: bool = False    # Onko juna peruttu
+    train_number: str  # Esim. "IC 65" tai "S 70"
+    origin: str  # Lähtöaseman lyhenne, esim. "HKI"
+    destination: str  # Määränpään lyhenne, esim. "KUO"
+    scheduled_time: datetime  # Aikataulun mukainen saapumisaika (Suomen ajassa)
+    estimated_time: datetime  # Arvioitu tai toteutunut saapumisaika (Suomen ajassa)
+    actual_time: datetime | None = None  # Toteutunut aika (None, jos ei perillä)
+
+    cancelled: bool = False  # Onko juna peruttu
 
     @computed_field
     @property

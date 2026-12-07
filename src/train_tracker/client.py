@@ -34,7 +34,9 @@ def fetch_station_trains(station_code: str = "KUO") -> list[dict]:
             return response.json()
 
     except httpx.TimeoutException as exc:
-        raise DigitrafficError("Yhteys Digitraffic-rajapintaan aikakatkaistiin.") from exc
+        raise DigitrafficError(
+            "Yhteys Digitraffic-rajapintaan aikakatkaistiin."
+        ) from exc
     except httpx.HTTPStatusError as exc:
         raise DigitrafficError(
             f"Digitraffic palautti virhekoodin: {exc.response.status_code}"

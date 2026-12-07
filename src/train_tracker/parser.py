@@ -10,7 +10,7 @@ def _parse_finnish_time(iso_str: str | None) -> datetime | None:
     """Muuntaa UTC-aikaleiman (ISO 8601) Suomen aikavyöhykkeelle."""
     if not iso_str:
         return None
-    # Korvataan 'Z' muodolla '+00:00', jotta fromisoformat toimii kaikissa Python-versioissa
+    # Korvataan 'Z' muodolla '+00:00' ISO-muotoa varten
     dt_utc = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
     return dt_utc.astimezone(HELSINKI_TZ)
 
@@ -34,7 +34,7 @@ def parse_station_arrivals(
         if not rows:
             continue
 
-        # Junan lähtö- ja pääteasema saadaan aikataulun ensimmäisestä ja viimeisestä rivistä
+        # Lähtö- ja pääteasema saadaan aikataulun ensimmäisestä ja viimeisestä rivistä
         origin = rows[0].get("stationShortCode", "???")
         destination = rows[-1].get("stationShortCode", "???")
 
