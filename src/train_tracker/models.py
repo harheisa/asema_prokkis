@@ -7,7 +7,7 @@ class TrainArrival(BaseModel):
 
     train_number: str          # Esim. "IC 65" tai "S 70"
     origin: str                # Lähtöaseman lyhenne, esim. "HKI"
-    destination: str           # Määränpään lyhenne, esim. "KAO"
+    destination: str           # Määränpään lyhenne, esim. "KUO"
     scheduled_time: datetime   # Aikataulun mukainen saapumisaika (Suomen ajassa)
     estimated_time: datetime   # Arvioitu tai toteutunut saapumisaika (Suomen ajassa)
     actual_time: datetime | None = None  # Toteutunut saapumisaika (None, jos ei vielä perillä)
