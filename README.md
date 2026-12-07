@@ -87,3 +87,9 @@ ruff check .
 ## Datan lähde ja lisenssi
 
 Liikennetiedot haetaan [Fintrafficin Digitraffic-palvelusta](https://digitraffic.fi) (CC 4.0 BY -lisenssi).
+
+---
+
+## Live Demo
+
+Klikkaa linkkiä: [asemaprokkis](https://asemaprokkis-dduzt3kb3ey7clx5qiufya.streamlit.app/)
